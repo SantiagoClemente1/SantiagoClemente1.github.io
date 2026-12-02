@@ -3,31 +3,241 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Discovery Project | Santiago Clemente</title>
-  <meta name="description" content="Santiago Clemente's ECE Discovery Project. Coming soon.">
+  <title>Discovery Project: The Toolbox Speaker | Santiago Clemente</title>
+  <meta name="description" content="My ECE 1100 Discovery Project: a portable Bluetooth speaker built into a recycled toolbox and powered by a Milwaukee M18 tool battery.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=58">
+  <link rel="stylesheet" href="../assets/css/style.css?v=60">
   <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body data-page="projects" data-root="../">
   <header id="site-header"></header>
 
   <main>
-    <section class="soon-page">
+    <section class="paper-hero has-photo">
+      <div class="paper-hero-bg" style="background-image: url('../assets/img/discovery/final-window.jpg'); background-position: center 60%;" aria-hidden="true"></div>
       <div class="container narrow">
         <a class="back" href="../projects.html">← All projects</a>
-        <div class="soon-box">
-          <span class="eyebrow">Discovery Project</span>
-          <h1>Coming soon</h1>
-        </div>
+        <span class="eyebrow">ECE 1100 · Discovery Project</span>
+        <h1>Discovery Project: The Toolbox Speaker</h1>
+        <p class="subtitle">A portable Bluetooth speaker powered by a Milwaukee M18 tool battery</p>
+        <p class="meta"><strong>Course:</strong> ECE 1100 Discovery Practicum, Georgia Tech &nbsp;·&nbsp; <strong>Team:</strong> Solo build &nbsp;·&nbsp; <strong>Term:</strong> Fall 2026</p>
+        <ul class="tags" style="justify-content:center;"><li class="tag">Hardware</li><li class="tag">Power electronics</li><li class="tag">Audio</li><li class="tag">Fabrication</li></ul>
       </div>
     </section>
+
+    <article class="article article-after-hero">
+      <div class="container narrow">
+
+        <div class="stats">
+          <div class="stat"><span class="stat-num">18 V → 12 V</span><span class="stat-label">tool battery stepped down to power the amp</span></div>
+          <div class="stat"><span class="stat-num">2 × 6.5″</span><span class="stat-label">Kicker coaxial speakers</span></div>
+          <div class="stat"><span class="stat-num">1</span><span class="stat-label">switch turns the whole system on</span></div>
+          <div class="stat"><span class="stat-num">Solo</span><span class="stat-label">designed, built and debugged by me</span></div>
+        </div>
+
+        <div class="tldr">
+          <span class="eyebrow">Overview</span>
+          <p>For my ECE 1100 Discovery Project, I built a portable Bluetooth speaker inside an old Home Depot toolbox, powered by a Milwaukee M18 power-tool battery. A DC-DC converter steps the battery's 18 volts down to the 12 volts a marine Bluetooth amplifier needs, and the amp drives two 6.5-inch car speakers. I did the entire project myself, from cutting the box to wiring and debugging the circuit.</p>
+        </div>
+
+        <!-- Video -->
+        <h2>See it in action</h2>
+        <div class="tb-video-wrap">
+          <div class="tb-video">
+            <video controls playsinline preload="metadata" poster="../assets/img/discovery/final-kitchen.jpg">
+              <source src="../assets/img/discovery/demo.mp4" type="video/mp4">
+              Your browser can't play this video. <a href="../assets/img/discovery/demo.mp4">Download it instead</a>.
+            </video>
+          </div>
+          <div class="tb-video-text">
+            <span class="eyebrow">Demo</span>
+            <h3>Phone to speaker over Bluetooth</h3>
+            <p>My phone pairs with the speaker's built-in Bluetooth amplifier (it shows up as "pyle amplifier"), and music plays straight through the two Kicker speakers. No cables and no wall outlet, just a tool battery.</p>
+            <p class="tb-hint">Turn your sound on ▶</p>
+          </div>
+        </div>
+
+        <!-- The idea -->
+        <h2>The idea</h2>
+        <p>I wanted to build a speaker I could carry anywhere and that I fully understood, inside and out. My pitch set four goals for the design:</p>
+        <div class="tb-goals">
+          <div class="tb-goal"><span class="tb-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></span><strong>Bluetooth</strong><span>Plays straight from my phone</span></div>
+          <div class="tb-goal"><span class="tb-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3"/></svg></span><strong>Portable</strong><span>Carry it by the handle</span></div>
+          <div class="tb-goal"><span class="tb-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="11" rx="2"/><path d="M22 11v3"/><path d="m11 9-2 3h4l-2 3"/></svg></span><strong>Rechargeable</strong><span>Swappable M18 battery</span></div>
+          <div class="tb-goal"><span class="tb-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><strong>Accessible</strong><span>Open the lid to reach every part</span></div>
+        </div>
+        <div class="tb-pivot">
+          <div><span class="tb-pivot-label">Pitched</span><strong>Ammo can</strong></div>
+          <span class="tb-pivot-arrow" aria-hidden="true">→</span>
+          <div><span class="tb-pivot-label">Built</span><strong>Recycled toolbox</strong></div>
+          <p>Instead of buying an ammo can, I recycled an old Home Depot toolbox I already had. It was free, it already had a handle, and its lid gives easy access to everything inside.</p>
+        </div>
+
+        <!-- How it works: interactive power flow -->
+        <h2>How it works</h2>
+        <p>Power flows from the tool battery to the speakers in four stages. <strong>Click any part</strong> to learn what it does, or flip the switch to power it on.</p>
+
+        <div class="tb-flow" id="tb-flow">
+          <div class="tb-flow-head">
+            <button type="button" class="tb-power" id="tb-power" aria-pressed="false">
+              <span class="tb-power-track"><span class="tb-power-knob"></span></span>
+              <span class="tb-power-label">Power: <b>OFF</b></span>
+            </button>
+          </div>
+          <ol class="tb-chain">
+            <li><button type="button" class="tb-node" data-node="battery"><span class="tb-node-v">18 V</span><strong>M18 Battery</strong><span>Power source</span></button></li>
+            <li class="tb-wire" aria-hidden="true"><span></span><em>fuse</em></li>
+            <li><button type="button" class="tb-node" data-node="converter"><span class="tb-node-v">12 V</span><strong>DC-DC Converter</strong><span>Steps voltage down</span></button></li>
+            <li class="tb-wire" aria-hidden="true"><span></span></li>
+            <li><button type="button" class="tb-node" data-node="amp"><span class="tb-node-v">BT</span><strong>Pyle Amplifier</strong><span>Bluetooth, 2-channel</span></button></li>
+            <li class="tb-wire" aria-hidden="true"><span></span></li>
+            <li><button type="button" class="tb-node" data-node="speakers"><span class="tb-node-v">2×</span><strong>Kicker Speakers</strong><span>6.5″ coaxial</span></button></li>
+          </ol>
+          <div class="tb-switch-note"><button type="button" class="tb-node tb-node-inline" data-node="switch">Toggle switch</button> turns on the converter <em>and</em> the amp's trigger wire together.</div>
+          <div class="tb-detail" id="tb-detail" aria-live="polite">
+            <p><strong>Select a part above</strong> to see what it does.</p>
+          </div>
+        </div>
+
+        <!-- Parts -->
+        <h2>The parts</h2>
+        <p>Hover over (or tap) a part to flip it and see its specs.</p>
+        <div class="tb-parts">
+          <button type="button" class="tb-part">
+            <span class="tb-part-inner">
+              <span class="tb-part-front"><img src="../assets/img/discovery/part-speaker.jpg" alt="Kicker DSC650 6.5-inch coaxial speaker" loading="lazy"><strong>Kicker DSC650 speakers</strong></span>
+              <span class="tb-part-back"><strong>Kicker DSC650</strong><span>Pair of 6.5″ (160 mm) coaxial speakers</span><span>240 W peak (pair)</span><span>4 Ω, with built-in tweeters</span></span>
+            </span>
+          </button>
+          <button type="button" class="tb-part">
+            <span class="tb-part-inner">
+              <span class="tb-part-front"><img src="../assets/img/discovery/part-amp.jpg" alt="Pyle Hydra Bluetooth marine amplifier" loading="lazy"><strong>Pyle Hydra amplifier</strong></span>
+              <span class="tb-part-back"><strong>Pyle Hydra</strong><span>2-channel Bluetooth marine amp</span><span>Runs on 12 V</span><span>Remote (trigger) turn-on wire and a wired volume knob</span></span>
+            </span>
+          </button>
+          <button type="button" class="tb-part">
+            <span class="tb-part-inner">
+              <span class="tb-part-front"><img src="../assets/img/discovery/part-converter.jpg" alt="DC-DC step-down converter with wiring label" loading="lazy"><strong>DC-DC converter</strong></span>
+              <span class="tb-part-back"><strong>Step-down converter</strong><span>Input: 17–55 V</span><span>Output: steady 12 V, up to 20 A</span><span>Protected by an inline fuse</span></span>
+            </span>
+          </button>
+          <button type="button" class="tb-part">
+            <span class="tb-part-inner">
+              <span class="tb-part-front"><img src="../assets/img/discovery/part-adapter.jpg" alt="Red M18 battery adapter held in a hand" loading="lazy"><strong>M18 battery adapter</strong></span>
+              <span class="tb-part-back"><strong>Milwaukee M18</strong><span>18 V lithium-ion tool battery</span><span>2.0 Ah (36 Wh) pack</span><span>Clips into an adapter, so batteries swap in seconds</span></span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Build process: interactive stepper -->
+        <h2>The build</h2>
+        <p>Step through the build. Use the arrows, the numbered dots, or your keyboard's left and right arrow keys.</p>
+
+        <div class="tb-steps" id="tb-steps" tabindex="0" aria-label="Build steps">
+          <div class="tb-steps-bar"><span class="tb-steps-fill"></span></div>
+
+          <div class="tb-step is-active" data-title="Trace">
+            <div class="tb-step-media"><img src="../assets/img/discovery/trace.jpg" alt="Speaker held next to the toolbox with two circles traced in marker" loading="lazy"></div>
+            <div class="tb-step-text"><span class="tb-step-num">Step 1</span><h3>Trace the speaker holes</h3><p>I placed each speaker on the side of the toolbox and traced its outline in marker, spacing the two circles so both speakers fit side by side.</p></div>
+          </div>
+          <div class="tb-step" data-title="Cut">
+            <div class="tb-step-media"><img src="../assets/img/discovery/cut.jpg" alt="Oscillating multi-tool cutting two round holes in the orange toolbox" loading="lazy"></div>
+            <div class="tb-step-text"><span class="tb-step-num">Step 2</span><h3>Cut the openings</h3><p>I cut both holes with an oscillating multi-tool, following the traced lines and checking the fit as I went.</p></div>
+          </div>
+          <div class="tb-step" data-title="Mount">
+            <div class="tb-step-media"><img src="../assets/img/discovery/speakers-blocks.jpg" alt="Inside of the box: two speakers held in place by wooden blocks" loading="lazy"></div>
+            <div class="tb-step-text"><span class="tb-step-num">Step 3</span><h3>Back with wood, then screw in</h3><p>The plastic wall was too thin to hold screws on its own, so I cut small wooden blocks to sit behind it. That gave the wood screws something solid to bite into, and the speakers mount securely.</p></div>
+          </div>
+          <div class="tb-step" data-title="Board">
+            <div class="tb-step-media"><img src="../assets/img/discovery/board-wiring.jpg" alt="Converter, battery adapter and amplifier mounted on a 2x4 with wiring" loading="lazy"></div>
+            <div class="tb-step-text"><span class="tb-step-num">Step 4</span><h3>Build the component board</h3><p>A section of 2×4 fit the battery adapter, the converter and the amplifier perfectly, so I mounted all three on it. That keeps the electronics in one solid, removable unit.</p></div>
+          </div>
+          <div class="tb-step" data-title="Controls">
+            <div class="tb-step-media"><img src="../assets/img/discovery/volume-knob.jpg" alt="Pyle volume knob installed on the side of the toolbox" loading="lazy"></div>
+            <div class="tb-step-text"><span class="tb-step-num">Step 5</span><h3>Add the controls</h3><p>I drilled holes in the side of the box for the amp's volume knob and a small toggle switch, so the speaker can be turned on and adjusted without opening the lid.</p></div>
+          </div>
+          <div class="tb-step" data-title="Wire">
+            <div class="tb-step-media"><img src="../assets/img/discovery/fuse-wiring.jpg" alt="Amplifier power and speaker wiring with an inline fuse holder" loading="lazy"></div>
+            <div class="tb-step-text"><span class="tb-step-num">Step 6</span><h3>Wire everything up</h3><p>Battery to fuse to converter, converter to the amp, amp to both speakers. I wired the toggle switch to the converter and to the amp's trigger wire, so one switch turns the whole system on, and kept the polarity right on every connection.</p></div>
+          </div>
+          <div class="tb-step" data-title="Test">
+            <div class="tb-step-media"><img src="../assets/img/discovery/test-led.jpg" alt="Bench test: the amplifier's power LED glowing, connected to the M18 battery" loading="lazy"></div>
+            <div class="tb-step-text"><span class="tb-step-num">Step 7</span><h3>Test and debug</h3><p>The first power-up did nothing. After testing each stage, I found a blown fuse between the battery and the converter. Once I replaced it, the amp's power light came on and music played.</p></div>
+          </div>
+          <div class="tb-step" data-title="Assemble">
+            <div class="tb-step-media"><img src="../assets/img/discovery/inside-final.jpg" alt="Finished interior: component board mounted opposite the speakers" loading="lazy"></div>
+            <div class="tb-step-text"><span class="tb-step-num">Step 8</span><h3>Final assembly</h3><p>With everything working, I mounted the 2×4 inside the box on the side opposite the speakers and closed the lid on a finished, portable speaker.</p></div>
+          </div>
+
+          <div class="tb-steps-nav">
+            <button type="button" class="car-btn tb-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+            <div class="tb-steps-dots" role="tablist"></div>
+            <button type="button" class="car-btn tb-next" aria-label="Next step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Roadblock -->
+        <h2>The roadblock</h2>
+        <p>Once everything was wired, the speaker wouldn't turn on, even though the wiring looked correct. Instead of guessing, I tested the circuit one section at a time, starting at the battery:</p>
+        <ol class="tb-debug">
+          <li><span class="tb-debug-dot bad">!</span><strong>No power</strong><span>Wiring looked right</span></li>
+          <li><span class="tb-debug-dot">?</span><strong>Test each stage</strong><span>Battery → fuse → converter</span></li>
+          <li><span class="tb-debug-dot warn">✕</span><strong>Found it</strong><span>Blown fuse between battery &amp; converter</span></li>
+          <li><span class="tb-debug-dot good">✓</span><strong>Replaced it</strong><span>Music!</span></li>
+        </ol>
+        <p>It was the only major issue in the build, and it taught me the most: test a circuit in stages instead of assuming the whole thing is broken, and respect what a fuse is there to do.</p>
+
+        <!-- Skills -->
+        <h2>ECE skills I gained</h2>
+        <div class="gap-grid tb-skills">
+          <div class="gap-card"><span class="gap-label">Wiring &amp; polarity</span><h4>Clean connections</h4><p>Power, ground, speaker and RCA connections, with the polarity right on every one.</p></div>
+          <div class="gap-card"><span class="gap-label">Voltage control</span><h4>18 V → 12 V</h4><p>Why an 18 V battery can't go straight into a 12 V amp, and how a step-down converter fixes that.</p></div>
+          <div class="gap-card"><span class="gap-label">Switching</span><h4>One switch, two loads</h4><p>A single toggle drives both the converter and the amp's trigger input, so everything turns on together.</p></div>
+          <div class="gap-card"><span class="gap-label">Troubleshooting</span><h4>Stage-by-stage testing</h4><p>Isolating each section of a circuit to find the fault instead of guessing.</p></div>
+        </div>
+
+        <!-- Outcome -->
+        <h2>The outcome</h2>
+        <div class="tb-outcome">
+          <figure class="figure tiltable">
+            <div class="fig-frame photo"><img src="../assets/img/discovery/final-kitchen.jpg" alt="Finished orange toolbox speaker with two speakers, volume knob and toggle switch" loading="lazy"></div>
+            <figcaption><strong>The finished Toolbox Speaker.</strong> Volume knob and power switch on the side.</figcaption>
+          </figure>
+          <div>
+            <ul class="tb-check">
+              <li><strong>Bluetooth</strong> pairs with my phone and plays instantly</li>
+              <li><strong>Portable</strong> carried by the toolbox's own handle</li>
+              <li><strong>Rechargeable</strong> runs on a swappable M18 battery</li>
+              <li><strong>Accessible</strong> every part is one lid-open away</li>
+            </ul>
+            <p>The finished speaker met every goal from my pitch. More than that, building and debugging it taught me far more than reading about circuits would have.</p>
+            <p><strong>What's next:</strong> adding the subwoofer from my original pitch for deeper bass.</p>
+          </div>
+        </div>
+
+        <!-- Gallery -->
+        <h2>Build gallery</h2>
+        <p>More photos from the build. Click any photo to enlarge it.</p>
+        <div class="tb-gallery">
+          <figure class="figure"><div class="fig-frame photo"><img src="../assets/img/discovery/part-speaker-box.jpg" alt="Kicker DSC650 speaker box" loading="lazy"></div></figure>
+          <figure class="figure"><div class="fig-frame photo"><img src="../assets/img/discovery/driver.jpg" alt="Ryobi impact driver used to mount the parts" loading="lazy"></div></figure>
+          <figure class="figure"><div class="fig-frame photo"><img src="../assets/img/discovery/amp-board.jpg" alt="Amplifier screwed onto the 2x4 board" loading="lazy"></div></figure>
+          <figure class="figure"><div class="fig-frame photo"><img src="../assets/img/discovery/side-hole.jpg" alt="Hole drilled in the side of the box for the volume knob" loading="lazy"></div></figure>
+          <figure class="figure"><div class="fig-frame photo"><img src="../assets/img/discovery/switch-drill.jpg" alt="Toggle switch being fitted to the side of the box" loading="lazy"></div></figure>
+          <figure class="figure"><div class="fig-frame photo"><img src="../assets/img/discovery/amp-wiring.jpg" alt="Close-up of the amplifier's power and speaker wires" loading="lazy"></div></figure>
+          <figure class="figure"><div class="fig-frame photo"><img src="../assets/img/discovery/switch-wiring.jpg" alt="Toggle switch wired inside the box" loading="lazy"></div></figure>
+          <figure class="figure"><div class="fig-frame photo"><img src="../assets/img/discovery/speaker-wiring.jpg" alt="Speaker wires connected to the back of both speakers" loading="lazy"></div></figure>
+          <figure class="figure"><div class="fig-frame photo"><img src="../assets/img/discovery/final-window.jpg" alt="Finished toolbox speaker in front of a window" loading="lazy"></div></figure>
+        </div>
+
+      </div>
+    </article>
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="../assets/js/site.js?v=58"></script>
+  <script src="../assets/js/site.js?v=60"></script>
 </body>
 </html>

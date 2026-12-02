@@ -209,7 +209,7 @@ document.querySelectorAll(".carousel").forEach(function (car) {
   if (!window.matchMedia || !window.matchMedia("(hover: hover)").matches) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var MAX = 10; // degrees
-  document.querySelectorAll(".story-media > img, .story-media > .story-art").forEach(function (el) {
+  document.querySelectorAll(".story-media > img, .story-media > .story-art, .tiltable > .fig-frame").forEach(function (el) {
     var wrap = document.createElement("div"); wrap.className = "tilt";
     var inner = document.createElement("div"); inner.className = "tilt-inner";
     el.parentNode.insertBefore(wrap, el); wrap.appendChild(inner); inner.appendChild(el);
@@ -245,3 +245,72 @@ document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     if (history.replaceState) history.replaceState(null, "", "#" + id);
   });
 });
+
+// ---------- Discovery Project: The Toolbox Speaker ----------
+(function () {
+  // Power-flow diagram: click a part for details, flip the switch to power it on
+  var flow = document.getElementById("tb-flow");
+  if (flow) {
+    var info = {
+      battery: "<strong>Milwaukee M18 battery (18 V).</strong> A swappable power-tool battery is the whole system's power source. It clips into an adapter, so a dead battery swaps out in seconds.",
+      converter: "<strong>DC-DC step-down converter (18 V → 12 V).</strong> The amp needs 12 V, but the battery puts out about 18 V. The converter takes 17–55 V in and outputs a steady 12 V at up to 20 A. An inline fuse between the battery and converter protects the circuit.",
+      amp: "<strong>Pyle Hydra Bluetooth amplifier.</strong> A 2-channel marine amp with built-in Bluetooth. My phone pairs with it directly, and it powers both speakers. Its volume knob is mounted on the side of the box.",
+      speakers: "<strong>Two Kicker DSC650 speakers.</strong> 6.5-inch coaxial car speakers with built-in tweeters, mounted through the side of the toolbox on wooden backing blocks.",
+      "switch": "<strong>Toggle switch.</strong> One switch on the side of the box is wired to both the converter and the amp's remote trigger wire, so the whole system turns on and off together."
+    };
+    var detail = document.getElementById("tb-detail");
+    var nodes = flow.querySelectorAll(".tb-node");
+    nodes.forEach(function (n) {
+      n.addEventListener("click", function () {
+        nodes.forEach(function (m) { m.classList.toggle("is-selected", m === n); });
+        detail.innerHTML = "<p>" + info[n.getAttribute("data-node")] + "</p>";
+      });
+    });
+    var power = document.getElementById("tb-power");
+    power.addEventListener("click", function () {
+      var on = flow.classList.toggle("on");
+      power.setAttribute("aria-pressed", on ? "true" : "false");
+      power.querySelector("b").textContent = on ? "ON" : "OFF";
+      if (on) detail.innerHTML = "<p><strong>Power on!</strong> Current flows from the battery, through the fuse and converter, into the amp, and out to the speakers.</p>";
+    });
+  }
+
+  // Parts: tap to flip on touch screens (hover handles mouse users)
+  document.querySelectorAll(".tb-part").forEach(function (p) {
+    p.addEventListener("click", function () { p.classList.toggle("flipped"); });
+  });
+
+  // Build stepper
+  var wrap = document.getElementById("tb-steps");
+  if (wrap) {
+    var steps = Array.prototype.slice.call(wrap.querySelectorAll(".tb-step"));
+    var dotsBox = wrap.querySelector(".tb-steps-dots");
+    var fill = wrap.querySelector(".tb-steps-fill");
+    var cur = 0;
+    var dots = steps.map(function (s, i) {
+      var d = document.createElement("button");
+      d.type = "button"; d.className = "tb-dot"; d.setAttribute("role", "tab");
+      d.innerHTML = (i + 1) + "<span> · " + s.getAttribute("data-title") + "</span>";
+      d.setAttribute("aria-label", "Step " + (i + 1) + ": " + s.getAttribute("data-title"));
+      d.addEventListener("click", function () { show(i); });
+      dotsBox.appendChild(d);
+      return d;
+    });
+    function show(i) {
+      cur = (i + steps.length) % steps.length;            // loops like the Experience carousel
+      steps.forEach(function (s, k) { s.classList.toggle("is-active", k === cur); });
+      dots.forEach(function (d, k) {
+        d.classList.toggle("is-active", k === cur); d.classList.toggle("is-done", k < cur);
+        d.setAttribute("aria-selected", k === cur ? "true" : "false");
+      });
+      fill.style.width = ((cur + 1) / steps.length * 100) + "%";
+    }
+    wrap.querySelector(".tb-prev").addEventListener("click", function () { show(cur - 1); });
+    wrap.querySelector(".tb-next").addEventListener("click", function () { show(cur + 1); });
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { show(cur + 1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { show(cur - 1); e.preventDefault(); }
+    });
+    show(0);
+  }
+})();
